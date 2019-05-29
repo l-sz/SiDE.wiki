@@ -1,7 +1,13 @@
-# Slab density component
+# Slab density model
 
-With ... a slab density distribution model is added to SimpleDiskEnvFit. 
-Spatially, the slab is described by `r0`, `r1`, `H0`, `H1` cylindrical coordinates (in cm unit). The slab may have a constant density (`rho0`) and/or constant surface density (`sig0`). Setting `sig0` overwrites `rho0`.
+With commit 0adbdbbf a slab density distribution model is added to SimpleDiskEnvFit. 
+
+Spatially, the slab is described by `r0`, `r1`, `H0`, `H1` cylindrical coordinates (in cm unit). The slab may have a constant density (`rho0`) and/or constant surface density (`sig0`). If the surface density is given and the height changes with radius, then the density also changes with radial position. Setting `sig0` overwrites `rho0`.
+
+**Important:** the slab model is not a physically motivated density distribution. The model is rectangular or trapezoidal in Cartesian geometry, however, `SimpleDiskEnv` uses spherical coordinates, the grid cells are curved in this geometry. The below figures illustrate the artefacts introduced in spherical coordinates.
+The user should ensure that the grid is fine enough to "reasonably" represent the Cartesian trapezoidal geometry.
+
+#### Cases
 
 If `H0` == `H1` and `rho0` or `sig0` is set, then the slab density is constant.
 
