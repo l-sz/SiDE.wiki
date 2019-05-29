@@ -3,6 +3,6 @@ Welcome to the SimpleDiskFit wiki!
 
 ### Topics
 
-[Working with chain](Working-with-emcee-chains)
+[Working with MCMC chains](Working-with-emcee-chains)
 
 [Performance profiling](performance-profiling)
