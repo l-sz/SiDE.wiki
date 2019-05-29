@@ -13,7 +13,7 @@ The binary output contains more information, e.g. the initial parameters, prior 
 
 The following commands give examples for reading ASCII and binary format chain files to `emcee_chain` type objects. 
 
-The minimum data in emcee_chain object are the following: state of the chain (nwalkers, nsteps, nparam), logarithm of posterior probability (computed by the fitting algorithm, generally related to the model $`\chi^2`$).
+The minimum data stored in a `emcee_chain` object are the following: the chain (parameter values explored by the walkers, with dimension [nwalkers, nsteps, ndim]), logarithm of posterior probability (dimension [nwalkers, nsteps]), number of walkers (nwalkers), steps  (nsteps) and fitted parameters (ndim) and the name of the fitted parameters (dimension [ndim]).
 
 ```python
 from SimpleDiskEnvFit import tools
@@ -27,7 +27,7 @@ results = tools.read_chain_pickle('chain.p')
 
 #### Corner plot and walker progression
 
-The `emcee_chain` class provides methods for plotting distribution of explored parameters (using corner plots), the progression of parameter combinations and the posterior probability value in the chain.
+The `emcee_chain` class provides methods for plotting the distribution of explored parameters (using corner plots), the progression of parameter combinations and the posterior probability value in the chain.
 
 ```python
 # Show posterior parameter distribution
@@ -44,6 +44,13 @@ results.plot_chain(show=True, save=False)
 results.plot_lnprob(show=True, save=False)
 ```
 
+To save the figure to file, use the following parameters:
+
+```python
+# Show posterior parameter distribution
+results.plot_corner(show=False, save=True, figname='corner.pdf')
+```
+
 #### Combining chain files from multiple (re)runs
 
 ```python
@@ -58,3 +65,13 @@ all_runs.plot_walkers(show=True, save=False)
 ```
 Note that the addition operation is not commutative and not associative. It is assumed that the second term follows the first one in time (i.e. walker progression).
 Chains with different number of walkers can not be added!
+
+#### Saving `emcee_chain` objects
+
+To save the combined chain to disk, use the `save()` method.
+
+```python
+# Save chain to disk
+results.save(filename='chain_data.p')
+```
+The `save_ascii()` method is not implemented yet.
