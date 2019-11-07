@@ -10,7 +10,7 @@ By default galario tries to use all available CPU cores for the image to complex
 The tests show that when emcee is used in multiprocessing or MPI modes then galario should be instructed to either use GPU or a single CPU thread. If this is not ensured, then the runtime may increase by a factor of 10, due to resource competition.
 The number of CUDA core blocks (8 to 32) affect the performance marginally. On the test machine (old, entry level GPU) the MPI CPU mode of galario is almost a factor of 2 faster than GPU computation.
 
-Note that in SimpleDiskEnv emcee fitting the most time consuming step is the radiative transfer modelling. Nevertheless, it is important to optimize the image to uv space transformation and model fitting as much as possible.
+Note that in SiDE emcee fitting the most time consuming step is the radiative transfer modelling. Nevertheless, it is important to optimize the image to uv space transformation and model fitting as much as possible.
 
 ### galario.double + Multiprocessing 
 
@@ -68,5 +68,5 @@ Single model computed with nphot = 100 000 and modified random walk switched on.
 
 ### Important note
 
-The aim of SimpleDiskEnv is not to produce high precision radiative transfer models at each modelling step, but to probe a large parameter space in order to find best fit parameters within the model framework (i.e. assumptions on geometry, density distribution, etc.). Precision is traded for computation speed.
+The aim of SiDE is not to produce high precision radiative transfer models at each modelling step, but to probe a large parameter space in order to find best fit parameters within the model framework (i.e. assumptions on geometry, density distribution, etc.). Precision is traded for computation speed.
 The user should always recompute the best fit parameter model with much higher number of photon packages and optimalization switched off (ifast = 0). The modified_random_walk flag might still be necessary to deal with optically thick regions.
