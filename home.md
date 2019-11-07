@@ -1,5 +1,5 @@
-Welcome to the SimpleDiskFit wiki!
-----------------------------------
+Welcome to the SiDE wiki!
+-------------------------
 
 ### General usage
 
